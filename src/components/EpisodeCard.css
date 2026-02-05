@@ -1,0 +1,233 @@
+/* ============================================
+   EPISODE CARD - Beberibe 1285
+   ============================================ */
+.episode-card {
+  display: flex;
+  gap: var(--space-lg);
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: var(--space-lg);
+  transition: all var(--transition-base);
+  border: 2px solid var(--border-color);
+}
+
+.episode-card:hover {
+  transform: translateX(8px);
+  border-color: var(--tricolor-white);
+  box-shadow: 0 0 0 2px var(--coral-red);
+}
+
+/* Image */
+.episode-image {
+  position: relative;
+  width: 280px;
+  min-width: 280px;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--tricolor-white);
+  display: block;
+  text-decoration: none;
+}
+
+.episode-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.episode-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Overlay */
+.episode-image__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: var(--tricolor-white);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all var(--transition-base);
+}
+
+.episode-image:hover .episode-image__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Play Button */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  background: var(--coral-red);
+  border: 2px solid var(--tricolor-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  opacity: 0;
+}
+
+.episode-card:hover .play-btn {
+  opacity: 1;
+}
+
+.play-btn:hover {
+  background: var(--coral-red-hover);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.play-btn svg {
+  width: 20px;
+  height: 20px;
+  margin-left: 3px;
+  color: var(--tricolor-white);
+}
+
+/* Info */
+.episode-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.episode-number {
+  color: var(--coral-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.episode-title {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: var(--space-sm) 0;
+  line-height: 1.4;
+}
+
+.episode-description {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.episode-meta {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Episode Links */
+.episode-links {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.episode-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+.episode-link--youtube {
+  background: rgba(255, 0, 0, 0.1);
+  color: #ff0000;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.episode-link--youtube:hover {
+  background: #ff0000;
+  color: var(--tricolor-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+}
+
+.episode-link--spotify {
+  background: rgba(29, 185, 84, 0.1);
+  color: #1db954;
+  border: 1px solid rgba(29, 185, 84, 0.3);
+}
+
+.episode-link--spotify:hover {
+  background: #1db954;
+  color: var(--tricolor-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+  .episode-card {
+    flex-direction: column;
+  }
+
+  .episode-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .episode-image {
+    width: 100%;
+    min-width: unset;
+    aspect-ratio: 16/9;
+  }
+
+  .play-btn {
+    opacity: 1;
+  }
+
+  .episode-image__overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .episode-links {
+    flex-wrap: wrap;
+  }
+
+  .episode-link {
+    flex: 1;
+    justify-content: center;
+    min-width: 100px;
+  }
+}

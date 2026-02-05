@@ -1,0 +1,275 @@
+/* ============================================
+   EPISODES PAGE - Beberibe 1285
+   ============================================ */
+.episodes-page {
+  min-height: 100vh;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.episodes-hero {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  background: var(--bg-secondary);
+}
+
+.episodes-hero h1 {
+  color: var(--text-primary);
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: var(--space-sm);
+}
+
+.episodes-hero > .container > p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-xl);
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 500px;
+  margin: 0 auto var(--space-xl);
+  background: var(--bg-tertiary);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-color);
+  transition: border-color var(--transition-fast);
+}
+
+.search-box:focus-within {
+  border-color: var(--coral-red);
+}
+
+.search-box svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+/* Platform Filter */
+.platform-filter {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--tricolor-white);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--coral-red);
+  border-color: var(--coral-red);
+  color: var(--tricolor-white);
+}
+
+/* ============================================
+   EPISODES CONTENT
+   ============================================ */
+.episodes-content {
+  padding: var(--space-3xl) 0;
+}
+
+.episodes-info {
+  margin-bottom: var(--space-lg);
+}
+
+.episodes-info span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.episodes-page .episodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* No Results */
+.no-results {
+  text-align: center;
+  padding: var(--space-3xl);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.no-results svg {
+  opacity: 0.5;
+}
+
+.no-results p {
+  font-size: 1.1rem;
+}
+
+.clear-search {
+  background: var(--coral-red);
+  color: var(--tricolor-white);
+  border: none;
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.clear-search:hover {
+  background: var(--coral-red-hover);
+}
+
+/* ============================================
+   LISTEN PLATFORMS
+   ============================================ */
+.listen-platforms {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  background: var(--bg-secondary);
+}
+
+.listen-platforms h2 {
+  color: var(--text-primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.listen-platforms > .container > p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.platform-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xl);
+  text-decoration: none;
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-base);
+}
+
+.platform-card span {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.platform-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--tricolor-white);
+}
+
+/* Platform Colors */
+.platform-card--spotify {
+  color: #1db954;
+}
+.platform-card--spotify:hover {
+  background: rgba(29, 185, 84, 0.1);
+  border-color: #1db954;
+}
+
+.platform-card--youtube {
+  color: #ff0000;
+}
+.platform-card--youtube:hover {
+  background: rgba(255, 0, 0, 0.1);
+  border-color: #ff0000;
+}
+
+.platform-card--apple {
+  color: #fc3c44;
+}
+.platform-card--apple:hover {
+  background: rgba(252, 60, 68, 0.1);
+  border-color: #fc3c44;
+}
+
+.platform-card--tiktok {
+  color: #00f2ea;
+}
+.platform-card--tiktok:hover {
+  background: rgba(0, 242, 234, 0.1);
+  border-color: #00f2ea;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .episodes-hero h1 {
+    font-size: 2rem;
+  }
+
+  .platforms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .search-box {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .filter-btn {
+    padding: var(--space-sm) var(--space-md);
+    font-size: 0.85rem;
+  }
+
+  .platforms {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .platform-card {
+    padding: var(--space-lg);
+  }
+}

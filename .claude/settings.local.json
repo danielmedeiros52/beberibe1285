@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "Bash(dir:*)",
+      "Bash(ls \"c:\\\\Users\\\\xb72\\\\Desktop\\\\personal\"\"*.jpg \"c:Usersxb72Desktoppersonal\"\"*.png)",
+      "Bash(npm run build:*)"
+    ]
+  }
+}

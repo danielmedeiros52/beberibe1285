@@ -1,0 +1,423 @@
+/* ============================================
+   CORAL DIVIDER - Separador Tricolor
+   Design inspirado na Cobra Coral
+   ============================================ */
+
+.coral-divider {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-lg) 0;
+}
+
+/* ============================================
+   VARIANTE: DEFAULT (Linha tricolor central)
+   ============================================ */
+.coral-divider__line {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 200px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.coral-divider__line span {
+  height: 100%;
+}
+
+.coral-divider__line span:nth-child(1) {
+  flex: 2;
+  background: var(--tricolor-black);
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
+}
+
+.coral-divider__line span:nth-child(2) {
+  flex: 1;
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+  border-left: none;
+  border-right: none;
+}
+
+.coral-divider__line span:nth-child(3) {
+  flex: 2;
+  background: var(--coral-red);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+/* ============================================
+   VARIANTE: SIMPLE (Mais fina)
+   ============================================ */
+.coral-divider--simple .coral-divider__line {
+  height: 3px;
+  width: 150px;
+}
+
+/* ============================================
+   VARIANTE: WIDE (Linha larga)
+   ============================================ */
+.coral-divider--wide .coral-divider__line {
+  width: 300px;
+  height: 5px;
+}
+
+/* ============================================
+   VARIANTE: FULL (Largura total)
+   ============================================ */
+.coral-divider--full {
+  padding: 0;
+}
+
+.coral-divider--full .coral-divider__line {
+  width: 100%;
+  height: 4px;
+  border-radius: 0;
+}
+
+.coral-divider--full .coral-divider__line span:nth-child(1) {
+  border-radius: 0;
+}
+
+.coral-divider--full .coral-divider__line span:nth-child(3) {
+  border-radius: 0;
+}
+
+/* ============================================
+   VARIANTE: DOTS (Três pontos)
+   ============================================ */
+.coral-divider--dots .coral-divider__line {
+  width: auto;
+  height: auto;
+  gap: var(--space-sm);
+  background: none;
+}
+
+.coral-divider--dots .coral-divider__line span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  flex: none;
+}
+
+.coral-divider--dots .coral-divider__line span:nth-child(1) {
+  background: var(--tricolor-black);
+}
+
+.coral-divider--dots .coral-divider__line span:nth-child(2) {
+  background: var(--tricolor-white);
+  border: 2px solid var(--border-color);
+  width: 8px;
+  height: 8px;
+}
+
+.coral-divider--dots .coral-divider__line span:nth-child(3) {
+  background: var(--coral-red);
+}
+
+/* ============================================
+   VARIANTE: ICON (Com ícone central)
+   ============================================ */
+.coral-divider--icon {
+  gap: var(--space-md);
+}
+
+.coral-divider--icon .coral-divider__line {
+  width: 80px;
+}
+
+.coral-divider--icon .coral-divider__icon {
+  color: var(--coral-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   VARIANTE: GRADIENT (Degradê suave)
+   ============================================ */
+.coral-divider--gradient .coral-divider__line {
+  background: linear-gradient(
+    90deg,
+    var(--tricolor-black) 0%,
+    var(--tricolor-black) 35%,
+    var(--tricolor-white) 40%,
+    var(--tricolor-white) 50%,
+    var(--tricolor-white) 60%,
+    var(--coral-red) 65%,
+    var(--coral-red) 100%
+  );
+  width: 200px;
+  height: 4px;
+}
+
+.coral-divider--gradient .coral-divider__line span {
+  display: none;
+}
+
+/* ============================================
+   VARIANTE: SNAKE (Corpo da cobra com escamas)
+   ============================================ */
+.coral-divider--snake {
+  padding: var(--space-xl) 0;
+}
+
+.coral-divider__snake-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.snake-segment {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.snake-segment--red {
+  background: var(--coral-red);
+  flex: 2;
+}
+
+.snake-segment--white {
+  background: var(--tricolor-white);
+  flex: 1;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.snake-segment--black {
+  background: var(--tricolor-black);
+  flex: 2;
+}
+
+/* Escamas dentro dos segmentos */
+.snake-scales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.snake-scales .scale {
+  width: 8px;
+  height: 16px;
+  border-radius: 0 0 50% 50%;
+  position: relative;
+}
+
+/* Escamas no segmento vermelho */
+.snake-segment--red .scale {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.1) 30%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-top: none;
+}
+
+/* Escamas no segmento branco */
+.snake-segment--white .scale {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.03) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: none;
+}
+
+/* Escamas no segmento preto */
+.snake-segment--black .scale {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: none;
+}
+
+/* Brilho superior na cobra (efeito 3D) */
+.coral-divider__snake-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================
+   VARIANTE: SCALES (Fileira de escamas)
+   ============================================ */
+.coral-divider--scales {
+  padding: var(--space-lg) 0;
+}
+
+.coral-divider__scales-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.coral-divider__scales-row .scale-item {
+  width: 16px;
+  height: 20px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0% 100%, 0% 25%);
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+
+/* Padrão tricolor nas escamas: PRETO, BRANCO, VERMELHO */
+.coral-divider__scales-row .scale-item:nth-child(12n+1),
+.coral-divider__scales-row .scale-item:nth-child(12n+2) {
+  background: var(--tricolor-black);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n+3) {
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n+4),
+.coral-divider__scales-row .scale-item:nth-child(12n+5),
+.coral-divider__scales-row .scale-item:nth-child(12n+6),
+.coral-divider__scales-row .scale-item:nth-child(12n+7) {
+  background: var(--coral-red);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n+8) {
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n+9),
+.coral-divider__scales-row .scale-item:nth-child(12n+10) {
+  background: var(--tricolor-black);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n+11) {
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+}
+
+.coral-divider__scales-row .scale-item:nth-child(12n) {
+  background: var(--coral-red);
+}
+
+/* Brilho nas escamas */
+.coral-divider__scales-row .scale-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  clip-path: inherit;
+}
+
+/* ============================================
+   SPACING UTILITIES
+   ============================================ */
+.coral-divider--margin-sm {
+  padding: var(--space-md) 0;
+}
+
+.coral-divider--margin-md {
+  padding: var(--space-xl) 0;
+}
+
+.coral-divider--margin-lg {
+  padding: var(--space-2xl) 0;
+}
+
+/* ============================================
+   HOVER EFFECT (Sutil)
+   ============================================ */
+.coral-divider__line {
+  transition: transform var(--transition-base);
+}
+
+.coral-divider:hover .coral-divider__line {
+  transform: scaleX(1.05);
+}
+
+.coral-divider--dots:hover .coral-divider__line {
+  transform: none;
+}
+
+.coral-divider--dots .coral-divider__line span {
+  transition: transform var(--transition-fast);
+}
+
+.coral-divider--dots:hover .coral-divider__line span:nth-child(1) {
+  transform: scale(1.2);
+}
+
+.coral-divider--dots:hover .coral-divider__line span:nth-child(3) {
+  transform: scale(1.2);
+}
+
+/* Hover nas escamas */
+.coral-divider--scales:hover .scale-item {
+  transform: translateY(-2px);
+}
+
+.coral-divider--scales:hover .scale-item:nth-child(odd) {
+  transition-delay: 0.05s;
+}
+
+/* Hover no corpo da cobra */
+.coral-divider--snake:hover .coral-divider__snake-body {
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .coral-divider__snake-body {
+    height: 20px;
+  }
+
+  .snake-scales .scale {
+    width: 6px;
+    height: 12px;
+  }
+
+  .coral-divider__scales-row .scale-item {
+    width: 12px;
+    height: 16px;
+  }
+}

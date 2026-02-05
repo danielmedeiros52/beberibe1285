@@ -1,0 +1,308 @@
+/* ============================================
+   SPONSORS SECTION - Secao de Patrocinadores
+   Design proeminente com escamas da cobra coral
+   ============================================ */
+
+.sponsors-section {
+  position: relative;
+  padding: var(--space-3xl) 0;
+  background: linear-gradient(
+    180deg,
+    var(--bg-secondary) 0%,
+    var(--bg-primary) 50%,
+    var(--bg-secondary) 100%
+  );
+  overflow: hidden;
+}
+
+/* Header */
+.sponsors-section__header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.sponsors-section__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: linear-gradient(
+    135deg,
+    var(--tricolor-black) 0%,
+    var(--gray-800) 100%
+  );
+  color: var(--tricolor-white);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: var(--space-md);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sponsors-section__badge svg {
+  color: var(--coral-red);
+}
+
+.sponsors-section__title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.sponsors-section__title span {
+  color: var(--coral-red);
+}
+
+.sponsors-section__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Grid */
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+/* Sponsor Card */
+.sponsor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl);
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--border-color);
+  text-decoration: none;
+  overflow: hidden;
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.6s ease-out backwards;
+  animation-delay: var(--animation-delay);
+}
+
+.sponsor-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--sponsor-color);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12),
+    0 0 0 3px color-mix(in srgb, var(--sponsor-color) 20%, transparent);
+}
+
+/* Scales decoration on top */
+.sponsor-card__scales {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0;
+  background: linear-gradient(
+    90deg,
+    var(--tricolor-black) 0%,
+    var(--tricolor-black) 30%,
+    var(--tricolor-white) 35%,
+    var(--tricolor-white) 45%,
+    var(--coral-red) 50%,
+    var(--coral-red) 55%,
+    var(--tricolor-white) 60%,
+    var(--tricolor-white) 65%,
+    var(--tricolor-black) 70%,
+    var(--tricolor-black) 100%
+  );
+  opacity: 0.8;
+  transition: opacity var(--transition-base);
+}
+
+.sponsor-card:hover .sponsor-card__scales {
+  opacity: 1;
+}
+
+.sponsor-card__scales .scale {
+  width: 10px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  clip-path: polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%);
+}
+
+/* Logo */
+.sponsor-card__logo {
+  width: 140px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-lg) 0 var(--space-md);
+  padding: var(--space-md);
+  background: var(--tricolor-white);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-base);
+}
+
+.sponsor-card__logo--invert {
+  background: var(--sponsor-color);
+}
+
+.sponsor-card:hover .sponsor-card__logo {
+  transform: scale(1.05);
+  border-color: var(--sponsor-color);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--sponsor-color) 40%, transparent);
+}
+
+.sponsor-card__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.sponsor-card__logo--invert img {
+  filter: brightness(0) invert(1);
+}
+
+/* Info */
+.sponsor-card__info {
+  flex: 1;
+  z-index: 1;
+}
+
+.sponsor-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  transition: color var(--transition-base);
+}
+
+.sponsor-card:hover .sponsor-card__name {
+  color: var(--sponsor-color);
+}
+
+.sponsor-card__description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* CTA */
+.sponsor-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  z-index: 1;
+}
+
+.sponsor-card:hover .sponsor-card__cta {
+  background: var(--sponsor-color);
+  color: var(--tricolor-white);
+  transform: scale(1.05);
+}
+
+/* Hover background */
+.sponsor-card__hover-bg {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--sponsor-color) 5%, transparent) 50%,
+    color-mix(in srgb, var(--sponsor-color) 10%, transparent) 100%
+  );
+  transition: bottom var(--transition-base);
+  pointer-events: none;
+}
+
+.sponsor-card:hover .sponsor-card__hover-bg {
+  bottom: 0;
+}
+
+/* Divider snake pattern */
+.sponsors-section__divider {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-lg);
+}
+
+.snake-pattern {
+  display: flex;
+  align-items: center;
+  height: 8px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.snake-pattern .snake-segment {
+  height: 100%;
+}
+
+.snake-pattern .snake-segment--black {
+  width: 60px;
+  background: var(--tricolor-black);
+}
+
+.snake-pattern .snake-segment--white {
+  width: 20px;
+  background: var(--tricolor-white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.snake-pattern .snake-segment--red {
+  width: 80px;
+  background: var(--coral-red);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .sponsors-section {
+    padding: var(--space-2xl) 0;
+  }
+
+  .sponsors-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .sponsor-card {
+    padding: var(--space-lg);
+  }
+
+  .sponsor-card__logo {
+    width: 100px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsors-section__title {
+    font-size: 1.5rem;
+  }
+
+  .sponsors-section__subtitle {
+    font-size: 0.95rem;
+  }
+}

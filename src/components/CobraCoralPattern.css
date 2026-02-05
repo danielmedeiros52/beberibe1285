@@ -1,0 +1,277 @@
+/* ============================================
+   COBRA CORAL PATTERN - Escamas e Elementos
+   Marca d'água e elementos decorativos
+   ============================================ */
+
+.cobra-pattern {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   POSICIONAMENTO
+   ============================================ */
+.cobra-pattern--left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cobra-pattern--right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cobra-pattern--top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cobra-pattern--bottom {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cobra-pattern--center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================
+   VARIANTE: SCALES (Escamas hexagonais)
+   ============================================ */
+.cobra-pattern__scales {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: var(--space-lg);
+  opacity: var(--pattern-opacity, 0.05);
+}
+
+.cobra-pattern__scales .scale {
+  width: 50px;
+  height: 58px;
+  background: var(--tricolor-black);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  position: relative;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Padrão tricolor nas escamas - PRETO, BRANCO, VERMELHO (ordem correta) */
+.cobra-pattern__scales .scale:nth-child(6n+1) {
+  background: var(--tricolor-black);
+}
+
+.cobra-pattern__scales .scale:nth-child(6n+2) {
+  background: var(--tricolor-black);
+}
+
+.cobra-pattern__scales .scale:nth-child(6n+3) {
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+}
+
+.cobra-pattern__scales .scale:nth-child(6n+4) {
+  background: var(--coral-red);
+}
+
+.cobra-pattern__scales .scale:nth-child(6n+5) {
+  background: var(--coral-red);
+}
+
+.cobra-pattern__scales .scale:nth-child(6n+6) {
+  background: var(--tricolor-white);
+  border: 1px solid var(--border-color);
+}
+
+/* Offset para efeito de escamas reais */
+.cobra-pattern__scales .scale:nth-child(n+7):nth-child(-n+12) {
+  transform: translateX(24px);
+}
+
+.cobra-pattern__scales .scale:nth-child(n+19):nth-child(-n+24) {
+  transform: translateX(24px);
+}
+
+/* Sombra interna para profundidade */
+.cobra-pattern__scales .scale::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  clip-path: inherit;
+}
+
+/* ============================================
+   VARIANTE: RINGS (Anéis da cobra)
+   ============================================ */
+.cobra-pattern__rings {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  opacity: var(--pattern-opacity, 0.05);
+}
+
+.cobra-pattern__rings .ring {
+  height: 40px;
+  width: 100%;
+  position: relative;
+}
+
+.cobra-pattern__rings .ring--red {
+  background: var(--coral-red);
+}
+
+.cobra-pattern__rings .ring--white {
+  background: var(--tricolor-white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cobra-pattern__rings .ring--black {
+  background: var(--tricolor-black);
+}
+
+/* Efeito de curvatura da cobra */
+.cobra-pattern__rings .ring::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 20%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 80%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+}
+
+/* ============================================
+   VARIANTE: WAVE (Corpo ondulado)
+   ============================================ */
+.cobra-pattern__wave {
+  width: 400px;
+  height: 200px;
+  opacity: var(--pattern-opacity, 0.05);
+}
+
+.cobra-pattern__wave .wave-path {
+  fill: none;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.cobra-pattern__wave .wave-path--black {
+  stroke: var(--tricolor-black);
+  transform: translateY(-30px);
+}
+
+.cobra-pattern__wave .wave-path--white {
+  stroke: var(--tricolor-white);
+  stroke-width: 8;
+}
+
+.cobra-pattern__wave .wave-path--red {
+  stroke: var(--coral-red);
+  transform: translateY(30px);
+}
+
+/* ============================================
+   VARIANTE: DIAGONAL (Faixas diagonais)
+   ============================================ */
+.cobra-pattern__diagonal {
+  display: flex;
+  width: 300px;
+  height: 100%;
+  transform: skewX(-15deg);
+  opacity: var(--pattern-opacity, 0.05);
+}
+
+.cobra-pattern__diagonal .diagonal-band {
+  flex: 1;
+  min-width: 40px;
+}
+
+.cobra-pattern__diagonal .diagonal-band--red {
+  background: var(--coral-red);
+}
+
+.cobra-pattern__diagonal .diagonal-band--white {
+  background: var(--tricolor-white);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+.cobra-pattern__diagonal .diagonal-band--black {
+  background: var(--tricolor-black);
+}
+
+/* Profundidade nas faixas */
+.cobra-pattern__diagonal .diagonal-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+/* ============================================
+   ANIMAÇÕES SUTIS
+   ============================================ */
+@keyframes scale-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: var(--pattern-opacity, 0.05);
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: calc(var(--pattern-opacity, 0.05) * 1.2);
+  }
+}
+
+.cobra-pattern--animated .cobra-pattern__scales {
+  animation: scale-pulse 8s ease-in-out infinite;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .cobra-pattern__scales {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cobra-pattern__scales .scale {
+    width: 30px;
+    height: 35px;
+  }
+
+  .cobra-pattern__rings {
+    width: 200px;
+  }
+
+  .cobra-pattern__wave {
+    width: 250px;
+    height: 125px;
+  }
+}
